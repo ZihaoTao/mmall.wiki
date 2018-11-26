@@ -2,11 +2,10 @@
 
 ------
 
-####1.创建订单
+####1.create order
 
 **/order/create.do**
 
-引用已存在的收货地址id
 http://localhost:8080/order/create.do?shippingId=5
 
 
@@ -56,13 +55,13 @@ fail
 ```
 {
     "status": 1,
-    "msg": "创建订单失败"
+    "msg": "Cannot create order"
 }
 ```
 
 ------
 
-####2.获取订单的商品信息
+####2.get order products
 
 **/order/get_order_cart_product.do**
 
@@ -72,7 +71,7 @@ http://localhost:8080/order/get_order_cart_product.do
 > request
 
 ```
-无
+N/A
 ```
 
 > response
@@ -95,7 +94,7 @@ success
                 "createTime": ""
             }
         ],
-        "imageHost": "http://img.happymmall.com/",
+        "imageHost": "http://img.taozihao.xyz/",
         "productTotalPrice": 79990
     }
 }
@@ -105,11 +104,11 @@ fail
 ```
 {
     "status": 1,
-    "msg": "用户未登录"
+    "msg": "Need Login"
 }
 ```
 
-####3.订单List
+####3.order List
 
 http://localhost:8080/order/list.do?pageSize=3
 
@@ -143,10 +142,10 @@ success
         "orderNo": 1485158676346,
         "payment": 2999.11,
         "paymentType": 1,
-        "paymentTypeDesc": "在线支付",
+        "paymentTypeDesc": "ONLINE",
         "postage": 0,
         "status": 10,
-        "statusDesc": "未支付",
+        "statusDesc": "UNPAID",
         "paymentTime": "2017-02-11 12:27:18",
         "sendTime": "2017-02-11 12:27:18",
         "endTime": "2017-02-11 12:27:18",
@@ -164,67 +163,7 @@ success
             "createTime": "2017-01-23 16:04:36"
           }
         ],
-        "imageHost": "http://img.happymmall.com/",
-        "shippingId": 5,
-        "receiverName": "geely",
-        "shippingVo": null
-      },
-      {
-        "orderNo": 1485158675516,
-        "payment": 2999.11,
-        "paymentType": 1,
-        "paymentTypeDesc": "在线支付",
-        "postage": 0,
-        "status": 10,
-        "statusDesc": "未支付",
-        "paymentTime": "2017-02-11 12:27:18",
-        "sendTime": "2017-02-11 12:27:18",
-        "endTime": "2017-02-11 12:27:18",
-        "closeTime": "2017-02-11 12:27:18",
-        "createTime": "2017-01-23 16:04:35",
-        "orderItemVoList": [
-          {
-            "orderNo": 1485158675516,
-            "productId": 2,
-            "productName": "oppo R8",
-            "productImage": "mainimage.jpg",
-            "currentUnitPrice": 2999.11,
-            "quantity": 1,
-            "totalPrice": 2999.11,
-            "createTime": "2017-01-23 16:04:35"
-          }
-        ],
-        "imageHost": "http://img.happymmall.com/",
-        "shippingId": 5,
-        "receiverName": "geely",
-        "shippingVo": null
-      },
-      {
-        "orderNo": 1485158675316,
-        "payment": 2999.11,
-        "paymentType": 1,
-        "paymentTypeDesc": "在线支付",
-        "postage": 0,
-        "status": 10,
-        "statusDesc": "未支付",
-        "paymentTime": "2017-02-11 12:27:18",
-        "sendTime": "2017-02-11 12:27:18",
-        "endTime": "2017-02-11 12:27:18",
-        "closeTime": "2017-02-11 12:27:18",
-        "createTime": "2017-01-23 16:04:35",
-        "orderItemVoList": [
-          {
-            "orderNo": 1485158675316,
-            "productId": 2,
-            "productName": "oppo R8",
-            "productImage": "mainimage.jpg",
-            "currentUnitPrice": 2999.11,
-            "quantity": 1,
-            "totalPrice": 2999.11,
-            "createTime": "2017-01-23 16:04:35"
-          }
-        ],
-        "imageHost": "http://img.happymmall.com/",
+        "imageHost": "http://img.taozihao.xyz/",
         "shippingId": 5,
         "receiverName": "geely",
         "shippingVo": null
@@ -255,15 +194,15 @@ fail
 ```
 {
   "status": 10,
-  "msg": "用户未登录,请登录"
+  "msg": "Need Login"
 }
 
 
-或
+OR
 
 {
   "status": 1,
-  "msg": "没有权限"
+  "msg": "No permission"
 }
 
 
@@ -272,7 +211,7 @@ fail
 
 ------
 
-####4.订单详情detail
+####4.order detail
 
 http://localhost:8080/order/detail.do?orderNo=1480515829406
 
@@ -295,10 +234,10 @@ success
     "orderNo": 1480515829406,
     "payment": 30000.00,
     "paymentType": 1,
-    "paymentTypeDesc": "在线支付",
+    "paymentTypeDesc": "ONLINE",
     "postage": 0,
     "status": 10,
-    "statusDesc": "未支付",
+    "statusDesc": "UNPAID",
     "paymentTime": "",
     "sendTime": "",
     "endTime": "",
@@ -333,11 +272,11 @@ success
       "receiverName": "geely",
       "receiverPhone": "0100",
       "receiverMobile": "186",
-      "receiverProvince": "北京",
-      "receiverCity": "北京",
-      "receiverDistrict": "昌平区",
-      "receiverAddress": "矩阵小区",
-      "receiverZip": "100000"
+      "receiverProvince": "WA",
+      "receiverCity": "Seattle",
+      "receiverDistrict": "UDISTRICT",
+      "receiverAddress": "4717Brooklyn",
+      "receiverZip": "98105"
     }
   }
 }
@@ -348,13 +287,13 @@ fail
 ```
 {
   "status": 1,
-  "msg": "没有找到订单"
+  "msg": "Cannot find the order"
 }
 ```
 
 ------
 
-####5.取消订单
+####5.cancel order
 
 http://localhost:8080/order/cancel.do?orderNo=1480515829406
 
@@ -381,41 +320,12 @@ fail
 ```
 {
   "status": 1,
-  "msg": "该用户没有此订单"
+  "msg": "Cannot find the order"
 }
 
-或
+OR
 {
   "status": 1,
-  "msg": "此订单已付款，无法被取消"
+  "msg": "You have paid the order, cannot cancel"
 }
 ```
-
-------
-
-
-
-####5.模板
-
-**/REPLACE/.do**
-
-> request
-
-```
-k
-```
-
-> response
-
-success
-
-```
-k
-```
-
-fail
-```
-k
-```
-
-------
