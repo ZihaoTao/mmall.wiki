@@ -2,7 +2,7 @@
 
 ------
 
-####1.产品list
+####1.product list
 
 http://localhost:8080/manage/product/list.do
 
@@ -37,7 +37,7 @@ success
                 "id": 1,
                 "categoryId": 3,
                 "name": "iphone7",
-                "subtitle": "双十一促销",
+                "subtitle": "subtitle",
                 "mainImage": "mainimage.jpg",
                 "status":1,
                 "price": 7199.22
@@ -46,7 +46,7 @@ success
                 "id": 2,
                 "categoryId": 2,
                 "name": "oppo R8",
-                "subtitle": "oppo促销进行中",
+                "subtitle": "subtitle",
                 "mainImage": "mainimage.jpg",
                 "status":1,
                 "price": 2999.11
@@ -73,14 +73,14 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 
 ```
 
 ------
 
-####2.产品搜索
+####2.search products
 
 http://localhost:8080/manage/product/search.do?productName=p
 
@@ -122,7 +122,7 @@ success
                 "id": 1,
                 "categoryId": 3,
                 "name": "iphone7",
-                "subtitle": "双十一促销",
+                "subtitle": "subtitle",
                 "mainImage": "mainimage.jpg",
                 "price": 7199.22
             }
@@ -147,14 +147,14 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 
 ```
 
 ------
 
-####3.图片上传
+####3.upload pics
 
 **/manage/product/upload.do**
 
@@ -186,12 +186,12 @@ success
 
 fail
 ```
-status!=0的时候
+status!=0
 ```
 
 ------
 
-####4.产品详情
+####4.product detail
 
 http://localhost:8080/manage/product/detail.do?productId=2
 
@@ -215,8 +215,8 @@ success
         "categoryId": 2,
         "parentCategoryId":1,
         "name": "oppo R8",
-        "subtitle": "oppo促销进行中",
-        "imageHost": "http://img.happymmall.com/",
+        "subtitle": "subtitle",
+        "imageHost": "http://img.taozihao.xyz/",
         "mainImage": "mainimage.jpg",
         "subImages": "[\"mmall/aa.jpg\",\"mmall/bb.jpg\",\"mmall/cc.jpg\",\"mmall/dd.jpg\",\"mmall/ee.jpg\"]",
         "detail": "richtext",
@@ -234,13 +234,13 @@ fail
 ```
 {
     "status": 1,
-    "msg": "没有权限"
+    "msg": "No permission"
 }
 ```
 
 ------
 
-####5.产品上下架
+####5.remove the products from the shelves
 
 http://localhost:8080/manage/product/set_sale_status.do?productId=1&status=1
 
@@ -260,7 +260,7 @@ success
 ```
 {
     "status": 0,
-    "data": "修改产品状态成功"
+    "data": "Successfully change product status"
 }
 ```
 
@@ -268,22 +268,22 @@ fail
 ```
 {
     "status": 1,
-    "data": "修改产品状态失败"
+    "data": "Cannot change product status"
 }
 ```
 
 ------
 
-####6.新增OR更新产品
+####6.add or update products
 
-新增
+add
 
-新增
-http://localhost:8080/manage/product/save.do?categoryId=1&name=三星洗衣机&subtitle=三星大促销&subImages=test.jpg,11.jpg,2.jpg,3.jpg&detail=detailtext&price=1000&stock=100&status=1
+add
+http://localhost:8080/manage/product/save.do?categoryId=1&name=NAME&subtitle=SUBTITLE&subImages=test.jpg,11.jpg,2.jpg,3.jpg&detail=detailtext&price=1000&stock=100&status=1
 
 
-更新
-http://localhost:8080/manage/product/save.do?categoryId=1&name=三星洗衣机&subtitle=三星大促销&subImages=test.jpg&detail=detailtext&price=1000&stock=100&status=1&id=3
+update
+http://localhost:8080/manage/product/save.do?categoryId=1&name=NAME&subtitle=SUBTITLE&subImages=test.jpg&detail=detailtext&price=1000&stock=100&status=1&id=3
 
 
 **/manage/product/save.do**
@@ -291,7 +291,7 @@ http://localhost:8080/manage/product/save.do?categoryId=1&name=三星洗衣机&s
 > request
 
 ```
-categoryId=1&name=三星洗衣机&subtitle=三星大促销&mainImage=sss.jpg&subImages=test.jpg&detail=detailtext&price=1000&stock=100&status=1&id=3
+categoryId=1&name=NAME&subtitle=SUBTITLE&mainImage=sss.jpg&subImages=test.jpg&detail=detailtext&price=1000&stock=100&status=1&id=3
 ```
 
 > response
@@ -301,15 +301,15 @@ success
 ```
 {
     "status": 0,
-    "data": "更新产品成功"
+    "data": "Successfully update product"
 }
 
-或
+OR
 
 
 {
     "status": 0,
-    "data": "新增产品成功"
+    "data": "Successfully add product"
 }
 
 ```
@@ -318,7 +318,7 @@ fail
 ```
 {
     "status": 1,
-    "data": "更新产品失败"
+    "data": "Cannot update product"
 }
 ```
 
@@ -326,7 +326,7 @@ fail
 
 
 
-####7.富文本上传图片
+####7.upload richtext
 
 
 **/manage/product/richtext_img_upload.do**
@@ -348,7 +348,7 @@ success
 ```
 {
     "file_path": "http://img.happymmall.com/5fb239f2-0007-40c1-b8e6-0dc11b22779c.jpg",
-    "msg": "上传成功",
+    "msg": "Upload successful",
     "success": true
 }
 
