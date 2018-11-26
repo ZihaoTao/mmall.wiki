@@ -1,7 +1,7 @@
 [MENU]
 
 
-####1.添加地址
+####1.add address
 
 **/shipping/add.do**
 
@@ -14,10 +14,10 @@ userId=1
 receiverName=geely
 receiverPhone=010
 receiverMobile=18688888888
-receiverProvince=北京
-receiverCity=北京市
-receiverAddress=中关村
-receiverZip=100000
+receiverProvince=WA
+receiverCity=Seattle
+receiverAddress=4717Brooklyn
+receiverZip=98105
 
 ```
 
@@ -28,7 +28,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "新建地址成功",
+    "msg": "Successfully add address",
     "data": {
         "shippingId": 28
     }
@@ -39,7 +39,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "新建地址失败"
+    "msg": "Cannot add address"
 }
 ```
 
@@ -47,7 +47,7 @@ fail
 ------
 
 
-####2.删除地址
+####2.delete address
 
 **/shipping/del.do**
 
@@ -64,7 +64,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "删除地址成功"
+    "msg": "Successfully delete address"
 }
 ```
 
@@ -72,7 +72,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "删除地址失败"
+    "msg": "Cannot delete address"
 }
 ```
 
@@ -80,7 +80,7 @@ fail
 ------
 
 
-####3.登录状态更新地址
+####3.update address
 
 **/shipping/update.do**
 
@@ -93,10 +93,10 @@ id=1
 receiverName=geely
 receiverPhone=010
 receiverMobile=18688888888
-receiverProvince=北京
-receiverCity=北京市
-receiverAddress=中关村
-receiverZip=100000
+receiverProvince=WA
+receiverCity=Seattle
+receiverAddress=4717Brooklyn
+receiverZip=98105
 ```
 
 > response
@@ -106,7 +106,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "更新地址成功"
+    "msg": "Successfully update address"
 }
 ```
 
@@ -114,7 +114,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "更新地址失败"
+    "msg": "Cannot update address"
 }
 ```
 
@@ -122,7 +122,7 @@ fail
 ------
 
 
-####4.选中查看具体的地址
+####4.select address
 
 **/shipping/select.do**
 
@@ -145,10 +145,10 @@ success
         "receiverName": "geely",
         "receiverPhone": "010",
         "receiverMobile": "18688888888",
-        "receiverProvince": "北京",
-        "receiverCity": "北京市",
-        "receiverAddress": "中关村",
-        "receiverZip": "100000",
+        "receiverProvince": "WA",
+        "receiverCity": "Seattle",
+        "receiverAddress": "4717Brooklyn",
+        "receiverZip": "98105",
         "createTime": 1485066385000,
         "updateTime": 1485066385000
     }
@@ -159,7 +159,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "请登录之后查询"
+    "msg": "Need Login"
 }
 ```
 
@@ -167,7 +167,7 @@ fail
 ------
 
 
-####5.地址列表
+####5.address list
 
 **/shipping/list.do**
 
@@ -176,7 +176,7 @@ http://localhost:8080/shipping/list.do
 > request
 
 ```
-pageNum(默认1),pageSize(默认10)
+pageNum(default1),pageSize(default10)
 ```
 
 > response
@@ -202,25 +202,12 @@ success
                 "receiverName": "geely",
                 "receiverPhone": "010",
                 "receiverMobile": "18688888888",
-                "receiverProvince": "北京",
-                "receiverCity": "北京市",
-                "receiverAddress": "中关村",
-                "receiverZip": "100000",
+                "receiverProvince": "WA",
+                "receiverCity": "Seattle",
+                "receiverAddress": 4717Brooklyn",
+                "receiverZip": "98105",
                 "createTime": 1485066385000,
                 "updateTime": 1485066385000
-            },
-            {
-                "id": 5,
-                "userId": 13,
-                "receiverName": "AAA",
-                "receiverPhone": "010",
-                "receiverMobile": "18688888888",
-                "receiverProvince": "北京",
-                "receiverCity": "北京市",
-                "receiverAddress": "中关村",
-                "receiverZip": "100000",
-                "createTime": 1485066392000,
-                "updateTime": 1485075875000
             }
         ],
         "firstPage": 1,
@@ -243,39 +230,6 @@ fail
 ```
 {
     "status": 1,
-    "msg": "请登录之后查询"
+    "msg": "Need Login"
 }
 ```
-
-
-------
-
-
-
-
-
-####模板
-
-**/product/.do**
-
-> request
-
-```
-k
-```
-
-> response
-
-success
-
-```
-k
-```
-
-fail
-```
-k
-```
-
-
-------
