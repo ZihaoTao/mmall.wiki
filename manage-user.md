@@ -1,4 +1,4 @@
-####1.后台管理员登录
+####1.backend management login
 
 **/manage/user/login.do**
 
@@ -33,14 +33,14 @@ fail
 ```
 {
     "status": 1,
-    "msg": "密码错误"
+    "msg": "password incorrect"
 }
 ```
 
 ------
 
 
-####2.用户列表
+####2.user list
 
 **/manage/user/list.do**
 
@@ -73,22 +73,10 @@ success
                 "id":17,
                 "username":"rosen",
                 "password":"",
-                "email":"rosen1@happymmall.com",
+                "email":"rosen1@du.com",
                 "phone":"15011111111",
-                "question":"啊哈哈",
-                "answer":"服不服",
-                "role":0,
-                "createTime":1489719093000,
-                "updateTime":1513682138000
-            },
-            {
-                "id":17,
-                "username":"rosen",
-                "password":"",
-                "email":"rosen1@happymmall.com",
-                "phone":"15011111111",
-                "question":"啊哈哈",
-                "answer":"服不服",
+                "question":"ss",
+                "answer":"dd",
                 "role":0,
                 "createTime":1489719093000,
                 "updateTime":1513682138000
@@ -119,43 +107,17 @@ fail
 ```
 {
   "status": 10,
-  "msg": "用户未登录,请登录"
+  "msg": "Need Login"
 }
 
 
-或
+OR
 
 {
   "status": 1,
-  "msg": "没有权限"
+  "msg": "No permission"
 }
 
 
 
 ```
-------
-
-####3.模板
-
-**/REPLACE/.do**
-
-> request
-
-```
-k
-```
-
-> response
-
-success
-
-```
-k
-```
-
-fail
-```
-k
-```
-
-------
