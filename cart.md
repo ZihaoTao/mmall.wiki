@@ -3,22 +3,18 @@
 
 
 
-####1.购物车List列表
+####1.Cart List
 
 **/cart/list.do**
 
 http://localhost:8080/cart/list.do
 
-注意点：
-1. 需要先登录,所有的密码都是123
-2. NEED_LOGIN(10, "NEED_LOGIN"),//需要登录的错误编码
-3. 价格的单位是元,保留小数后2位
 
 
 > request
 
 ```
-无参数,需要登录状态
+Need Login
 ```
 
 > response
@@ -37,7 +33,7 @@ success
                 "productId": 1,
                 "quantity": 1,
                 "productName": "iphone7",
-                "productSubtitle": "双十一促销",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 7199.22,
                 "productStatus": 1,
@@ -52,7 +48,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -73,7 +69,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
@@ -84,16 +80,16 @@ fail
 
 
 
-####2.购物车添加商品
+####2.Add to Cart
 
 **/cart/add.do**
 
 http://localhost:8080/cart/add.do?productId=1&count=10
 
-请注意这个字段，超过数量会返回这样的标识"limitQuantity"
+if count is larger than stock, return "limitQuantity"
 
-失败的：LIMIT_NUM_FAIL
-成功的：LIMIT_NUM_SUCCESS
+failed：LIMIT_NUM_FAIL
+successful：LIMIT_NUM_SUCCESS
 
 
 > request
@@ -117,7 +113,7 @@ success
                 "productId": 1,
                 "quantity": 12,
                 "productName": "iphone7",
-                "productSubtitle": "双十一促销",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 7199.22,
                 "productStatus": 1,
@@ -132,7 +128,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -152,7 +148,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
@@ -163,7 +159,7 @@ fail
 
 
 
-####3.更新购物车某个产品数量
+####3.update count of products in cart
 
 **/cart/update.do**
 
@@ -177,7 +173,7 @@ productId,count
 
 > response
 
-响应同2
+same as 2
 
 success
 
@@ -192,7 +188,7 @@ success
                 "productId": 1,
                 "quantity": 12,
                 "productName": "iphone7",
-                "productSubtitle": "双十一促销",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 7199.22,
                 "productStatus": 1,
@@ -207,7 +203,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -227,7 +223,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
@@ -238,7 +234,7 @@ fail
 
 
 
-####4.移除购物车某个产品
+####4.remove products from cart
 
 **/cart/delete_product.do**
 
@@ -265,7 +261,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -285,7 +281,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
@@ -296,7 +292,7 @@ fail
 
 
 
-####5.购物车选中某个商品
+####5.select products in cart
 
 **/cart/select.do**
 
@@ -324,7 +320,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -344,7 +340,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
@@ -355,13 +351,13 @@ fail
 
 
 
-####6.购物车取消选中某个商品
+####6.unselect product in cart
 
 **/cart/un_select.do**
 
 http://localhost:8080/cart/un_select.do?productId=2
 
-> 注意返回值中的cartTotalPrice，如果反选之后总价的变化
+> cartTotalPrice will change if unselect
 
 > request
 
@@ -384,7 +380,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -404,7 +400,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
@@ -416,18 +412,18 @@ fail
 
 
 
-####7.查询在购物车里的产品数量
+####7.check count of product in cart
 
 **/cart/get_cart_product_count.do**
 
 http://localhost:8080/cart/get_cart_product_count.do
 
-> 未登录返回0
+> if do not log in, return 0
 
 > request
 
 ```
-无
+N/A
 ```
 
 > response
@@ -446,7 +442,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "出现异常"
+    "msg": "Something is wrong."
 }
 ```
 
@@ -457,18 +453,18 @@ fail
 
 
 
-####8.购物车全选
+####8.select all products in cart
 
 **/cart/select_all.do**
 
 http://localhost:8080/cart/select_all.do
 
-> 注意返回值中的cartTotalPrice的变化
+> cartTotalPrice will change
 
 > request
 
 ```
-无
+N/A
 ```
 
 > response
@@ -486,7 +482,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -506,7 +502,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
@@ -517,18 +513,18 @@ fail
 
 
 
-####9.购物车取消全选
+####9.unselect all products in cart
 
 **/cart/un_select_all.do**
 
 http://localhost:8080/cart/un_select_all.do
 
-> 注意返回值中的cartTotalPrice总价的变化
+> cartTotalPrice will change
 
 > request
 
 ```
-无
+N/A
 ```
 
 > response
@@ -546,7 +542,7 @@ success
                 "productId": 2,
                 "quantity": 1,
                 "productName": "oppo R8",
-                "productSubtitle": "oppo促销进行中",
+                "productSubtitle": "productSubtitle",
                 "productMainImage": "mainimage.jpg",
                 "productPrice": 2999.11,
                 "productStatus": 1,
@@ -566,7 +562,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 ```
 
