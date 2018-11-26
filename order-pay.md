@@ -4,7 +4,7 @@
 
 ------
 
-####1.支付
+####1.pay
 
 **/order/pay.do**
 
@@ -35,13 +35,13 @@ fail
 ```
 {
     "status": 1,
-    "msg": "支付宝生成订单失败"
+    "msg": "Ali-pay cannot create order"
 }
 ```
 
 ------
 
-####2.查询订单支付状态
+####2.check order status
 
 **/order/query_order_pay_status.do**
 
@@ -71,16 +71,16 @@ fail
 ```
 {
     "status": 1,
-    "msg": "该用户并没有该订单,查询无效"
+    "msg": "Cannot find the order"
 }
 ```
 
 ------
 
 
-####3.支付宝回调
+####3.Callback
 
-参考支付宝回调文档：
+Document：
 https://support.open.alipay.com/docs/doc.htm?spm=a219a.7629140.0.0.mFogPC&treeId=193&articleId=103296&docType=1
 
 **/order/alipay_callback.do**
@@ -103,31 +103,3 @@ fail
 ```
 failed
 ```
-
-------
-
-
-####0.模板
-
-**/REPLACE/.do**
-
-> request
-
-```
-k
-```
-
-> response
-
-success
-
-```
-k
-```
-
-fail
-```
-k
-```
-
-------
