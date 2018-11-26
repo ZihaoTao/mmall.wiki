@@ -1,7 +1,7 @@
 [MENU]
 
 
-####1.产品搜索及动态排序List
+####1.Searching List and sort product
 
 **/product/list.do**
 
@@ -14,7 +14,7 @@ categoryId
 keyword
 pageNum(default=1)
 pageSize(default=10)
-orderBy(default="")：排序参数：例如price_desc，price_asc
+orderBy(default=""): order by: price_desc，price_asc
 
 ```
 
@@ -39,7 +39,7 @@ success
                 "id": 1,
                 "categoryId": 3,
                 "name": "iphone7",
-                "subtitle": "双十一促销",
+                "subtitle": "subtitle",
                 "mainImage": "mainimage.jpg",
                 "status":1,
                 "price": 7199.22
@@ -48,7 +48,7 @@ success
                 "id": 2,
                 "categoryId": 2,
                 "name": "oppo R8",
-                "subtitle": "oppo促销进行中",
+                "subtitle": "subtitle",
                 "mainImage": "mainimage.jpg",
                 "status":1,
                 "price": 2999.11
@@ -74,14 +74,14 @@ fail
 ```
 {
     "status": 1,
-    "msg": "参数错误"
+    "msg": "Wrong parameter"
 }
 ```
 
 
 ------
 
-####2.产品detail
+####2.product detail
 
 **/product/detail.do**
 
@@ -104,7 +104,7 @@ success
     "id": 2,
     "categoryId": 2,
     "name": "oppo R8",
-    "subtitle": "oppo促销进行中",
+    "subtitle": "subtitle",
     "mainImage": "mainimage.jpg",
     "subImages": "[\"mmall/aa.jpg\",\"mmall/bb.jpg\",\"mmall/cc.jpg\",\"mmall/dd.jpg\",\"mmall/ee.jpg\"]",
     "detail": "richtext",
@@ -122,35 +122,6 @@ fail
 ```
 {
     "status": 1,
-    "msg": "该商品已下架或删除"
+    "msg": "Cannot find this product"
 }
 ```
-
-
-------
-
-####模板
-
-**/product/.do**
-
-> request
-
-```
-k
-```
-
-> response
-
-success
-
-```
-k
-```
-
-fail
-```
-k
-```
-
-
-------
