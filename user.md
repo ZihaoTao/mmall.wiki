@@ -1,9 +1,9 @@
 [MENU]
 
-####1.登录
+####1.log in
 
 
-**/user/login.do**  post(代码需要post方式请求),开放get，方便调试
+**/user/login.do**  post
 
 > request
 
@@ -16,7 +16,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "密码错误"
+    "msg": "incorrect password"
 }
 ```
 
@@ -39,7 +39,7 @@ success
 
 -------
 
-####2.注册
+####2.sign up
 **/user/register.do**
 
 > request
@@ -55,7 +55,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "校验成功"
+    "msg": "Successfully verified"
 }
 ```
 
@@ -64,18 +64,18 @@ fail
 ```
 {
     "status": 1,
-    "msg": "用户已存在"
+    "msg": "user exists"
 }
 ```
 
 
 --------
 
-####3.检查用户名是否有效
+####3.check if username invalid
 
 **/user/check_valid.do**
 
-/check_valid.do?str=admin&type=username就是检查用户名。
+/check_valid.do?str=admin&type=username
 
 
 
@@ -83,7 +83,7 @@ fail
 
 ```
 str,type
-str可以是用户名也可以是email。对应的type是username和email
+str can be username or email type is username or email
 
 ```
 
@@ -93,7 +93,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "校验成功"
+    "msg": "Successfully verified"
 }
 
 ```
@@ -102,7 +102,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "用户已存在"
+    "msg": "user exists"
 }
 
 ```
@@ -111,14 +111,14 @@ fail
 -----------
 
 
-####4.获取登录用户信息
+####4.get user info
 **/user/get_user_info.do**
 
 
 > request
 
 ```
-无参数
+N/A
 ```
 > response
 
@@ -142,7 +142,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "用户未登录,无法获取当前用户信息"
+    "msg": "Need Login"
 }
 
 ```
@@ -150,7 +150,7 @@ fail
 
 ------
 
-####5.忘记密码
+####5.forget password
 **/user/forget_get_question.do**
 
 localhost:8080/user/forget_get_question.do?username=geely
@@ -169,7 +169,7 @@ success
 ```
 {
     "status": 0,
-    "data": "这里是问题"
+    "data": "question"
 }
 ```
 
@@ -177,14 +177,14 @@ fail
 ```
 {
     "status": 1,
-    "msg": "该用户未设置找回密码问题"
+    "msg": "Cannot find security question"
 }
 ```
 
 
 ---------
 
-####6.提交问题答案
+####6.submit answer
 **/user/forget_check_answer.do**
 
 localhost:8080/user/forget_check_answer.do?username=aaa&question=aa&answer=sss
@@ -198,7 +198,7 @@ username,question,answer
 
 > response
 
-正确的返回值里面有一个token，修改密码的时候需要用这个。传递给下一个接口
+token
 
 
 
@@ -216,14 +216,14 @@ fail
 ```
 {
     "status": 1,
-    "msg": "问题答案错误"
+    "msg": "wrong answer"
 }
 ```
 
 
 ------
 
-####7.忘记密码的重设密码
+####7.reset password
 **/user/forget_reset_password.do**
 
 localhost:8080/user/forget_reset_password.do?username=aaa&passwordNew=xxx&forgetToken=531ef4b4-9663-4e6d-9a20-fb56367446a5
@@ -241,7 +241,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "修改密码成功"
+    "msg": "Successfully reset password"
 }
 ```
 
@@ -249,20 +249,20 @@ fail
 ```
 {
     "status": 1,
-    "msg": "修改密码操作失效"
+    "msg": "Cannot reset password"
 }
 ```
-或
+OR
 ```
 {
     "status": 1,
-    "msg": "token已经失效"
+    "msg": "token expires"
 }
 ```
 
 
 ------
-####8.登录中状态重置密码
+####8.reset password with Login status
 **/user/reset_password.do**
 
 > request
@@ -279,7 +279,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "修改密码成功"
+    "msg": "Successfully reset password"
 }
 ```
 
@@ -287,12 +287,12 @@ fail
 ```
 {
     "status": 1,
-    "msg": "旧密码输入错误"
+    "msg": "incorrect old password"
 }
 ```
 
 ------
-####9.登录状态更新个人信息
+####9.update info
 **/user/update_information.do**
 
 > request
@@ -308,7 +308,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "更新个人信息成功"
+    "msg": "Successfully update info"
 }
 ```
 
@@ -316,20 +316,20 @@ fail
 ```
 {
     "status": 1,
-    "msg": "用户未登录"
+    "msg": "Need Login"
 }
 ```
 
 
 ------
-####10.获取当前登录用户的详细信息，并强制登录
+####10.get detail and login
 **/user/get_information.do**
 
 
 > request
 
 ```
-无参数
+N/A
 ```
 > response
 
@@ -356,7 +356,7 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,无法获取当前用户信息,status=10,强制登录"
+    "msg": "Need Login"
 }
 
 ```
@@ -365,13 +365,13 @@ fail
 ------
 
 
-####11.退出登录
+####11.log out
 **/user/logout.do**
 
 > request
 
 ```
-无
+N/A
 ```
 
 > response
@@ -381,7 +381,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "退出成功"
+    "msg": "Log out successfully"
 }
 ```
 
@@ -389,37 +389,6 @@ fail
 ```
 {
     "status": 1,
-    "msg": "服务端异常"
+    "msg": "Something is wrong"
 }
 ```
-
-
-------
-
-
-
-####模板
-
-**/user/.do**
-
-> request
-
-```
-k
-```
-
-> response
-
-success
-
-```
-k
-```
-
-fail
-```
-k
-```
-
-
-------
