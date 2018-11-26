@@ -2,7 +2,7 @@
 
 ------
 
-####1.获取品类子节点(平级)
+####1.get childNode of the same level
 
 http://localhost:8080/manage/category/get_category.do
 http://localhost:8080/manage/category/get_category.do?categoryId=0
@@ -31,7 +31,7 @@ success
         {
             "id": 2,
             "parentId": 1,
-            "name": "手机",
+            "name": "Mobile Phone",
             "status": true,
             "sortOrder": 3,
             "createTime": 1479622913000,
@@ -40,7 +40,7 @@ success
         {
             "id": 4,
             "parentId": 1,
-            "name": "移动座机",
+            "name": "Home Phone",
             "status": true,
             "sortOrder": 5,
             "createTime": 1480059936000,
@@ -59,19 +59,19 @@ fail
 ```
 {
     "status": 10,
-    "msg": "用户未登录,请登录"
+    "msg": "Need Login"
 }
 或
 
 {
     "status": 1,
-    "msg": "未找到该品类"
+    "msg": "Cannot find this category"
 }
 ```
 
 ------
 
-####2.增加节点
+####2.add Node
 
 **/manage/category/add_category.do**
 
@@ -89,7 +89,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "添加品类成功"
+    "msg": "Successfully add category"
 }
 ```
 
@@ -97,13 +97,13 @@ fail
 ```
 {
     "status":1,
-    "msg": "添加品类失败"
+    "msg": "Cannot add category"
 }
 ```
 
 ------
 
-####3.修改品类名字
+####3.change name of category
 
 http://localhost:8080/manage/category/set_category_name.do?categoryId=999&categoryName=%E5%98%BB%E5%98%BB
 http://localhost:8080/manage/category/set_category_name.do?categoryId=1&categoryName=%E5%98%BB%E5%98%BB
@@ -125,7 +125,7 @@ success
 ```
 {
     "status": 0,
-    "msg": "更新品类名字成功"
+    "msg": "Successfully update category"
 }
 ```
 
@@ -133,14 +133,14 @@ fail
 ```
 {
     "status": 1,
-    "msg": "更新品类名字失败"
+    "msg": "Cannot update category"
 }
 ```
 
 ------
 
 
-####4.获取当前分类id及递归子节点categoryId
+####4.get category id and return all childNode categoryId
 
 http://localhost:8080/manage/category/get_deep_category.do?categoryId=100001
 
@@ -175,7 +175,7 @@ fail
 ```
 {
     "status": 1,
-    "msg": "无权限"
+    "msg": "Need Admin permission"
 }
 ```
 
